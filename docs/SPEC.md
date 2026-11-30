@@ -310,6 +310,13 @@ reserves, documented by eidos.
 - A multiplayer save belongs to the host only. It holds the host's own game
   save, every other player's game save, each player's mod data, the roster,
   and the data mods share. Joiners keep no save.
+- One case only goes the other way: a save a joiner's game wrote that the
+  host has not confirmed yet (the game's own link save after a trade, then
+  the game closed before the upload arrived). The joiner keeps a note of
+  that host and of the file's checksum until the host confirms. On its next
+  join to that host, with the file unchanged, it plays its own file and
+  sends it, and the host keeps it. Anything else clears the note, and the
+  host's copy is played (eidos docs/multiplayer.md, "The saves").
 - The host keeps automatic backup copies of the multiplayer save (the last
   few), because everyone's progress is in it.
 - Each player's save records which game it belongs to (Black or White). A
