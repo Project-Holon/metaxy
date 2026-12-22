@@ -853,6 +853,6 @@ An `http://` room link uses `ws://` for the room (for local servers).
 ## 34. Settings
 
 `bridge` (off), `bridge_per_ip` (4), `bridge_setup_ms` (15000),
-`bridge_msg_max` (2097152), `bridge_private` (off). The public relay keeps
-the bridge off until archipelago.gg's operators have been asked about many
-players arriving from one address (proposal D6).
+`bridge_msg_max` (2097152), `bridge_private` (off). The public relay has
+the bridge on, with a wide `bridge_per_ip` (`railway.toml`): behind its host's
+proxy many players share an address.

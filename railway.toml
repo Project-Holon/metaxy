@@ -1,0 +1,10 @@
+# The public relay's deployment. These settings win over the dashboard's.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Players arrive from Railway's proxy addresses, so many share one: the
+# bridge's limit per address is wide here.
+startCommand = "/usr/local/bin/metaxy --log-level debug --bridge --bridge-per-ip 64"
+restartPolicyType = "ON_FAILURE"
